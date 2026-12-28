@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f6f1e8" />
-<title>Ammar Bharmal — Technical Support Specialist Who Ships Product</title>
-<meta name="description" content="Toronto-based technical support specialist with 4+ years in SaaS support, API troubleshooting and AI automation — and the builder of a live B2B SaaS and two iOS apps." />
-<meta property="og:title" content="Ammar Bharmal — Technical Support Specialist Who Ships Product" />
-<meta property="og:description" content="4+ years in SaaS technical support. Built and shipped a live B2B SaaS and two iOS apps." />
+<title>Ammar Bharmal — Technical Support Specialist &amp; Independent Builder</title>
+<meta name="description" content="Ammar Bharmal, Product Support Specialist at Thinkific in Toronto. See how I troubleshoot technical issues and explore QuoteStack, Rallio and Signal." />
+<meta property="og:title" content="Ammar Bharmal — Technical Support Specialist &amp; Independent Builder" />
+<meta property="og:description" content="I help creators at Thinkific and build software of my own. Try a supplier decision from QuoteStack or explore my two iOS apps." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,11 +21,11 @@
     --ink: #1c1a16;
     --ink-2: #2c2823;
     --ink-3: #56504a;
-    --ink-4: #8a847c;
+    --ink-4: #686058;
     --line: #d9d1bf;
     --line-2: #e6dfcd;
-    --amber: #b56b1a;
-    --amber-2: #d18a3c;
+    --amber: #914e0c;
+    --amber-2: #904d0b;
     --amber-soft: #f3e3c8;
 
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -282,7 +282,7 @@
   .ship-t span { display: block; font-size: 12.5px; color: var(--ink-4); margin-top: 2px; }
   .ship-st {
     font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em;
-    color: #3f7a4e; white-space: nowrap;
+    color: #356b43; white-space: nowrap;
   }
   .ship-row:hover .ship-st { color: var(--amber); }
   .ship-foot {
@@ -438,7 +438,7 @@
     white-space: nowrap;
   }
   .project-status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-4); }
-  .project-status.live { color: #4a8a5a; }
+  .project-status.live { color: #346840; }
   .project-status.live::before { background: #4a8a5a; }
   .project-status.wip { color: var(--amber-2); }
   .project-status.wip::before { background: var(--amber-2); }
@@ -509,25 +509,13 @@
     border-top: 1px solid var(--line-2);
     position: relative;
   }
-  .mock-strip-head {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap;
-    margin-bottom: 16px;
-  }
-  .mock-strip-head .ml {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--ink-4);
-  }
-  .mock-strip-head .ml b { color: var(--ink-2); font-weight: 500; }
-  .mock-strip-head .mr {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .08em;
-    color: var(--ink-4);
-  }
+  .mock-strip summary { cursor: pointer; font-weight: 500; font-size: 14px; }
+  .mock-strip summary span { font: 11px var(--mono); color: var(--ink-4); margin-left: 10px; }
+  .mock-strip[open] summary { margin-bottom: 18px; }
+  .mock-strip:not([open]) { padding-block: 14px; background: var(--bg); }
+  .mock-cell { width: 232px; }
+  #quotestack .mock-cell { width: min(520px, 100%); }
+  #quotestack .browser-frame { width: 100%; max-width: none; }
   .mock-row {
     display: flex;
     gap: 16px;
@@ -1725,22 +1713,71 @@
     letter-spacing: .04em;
   }
 
-  /* ---------- reveal ---------- */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .6s var(--ease), transform .6s var(--ease);
-    transition-delay: var(--d, 0ms);
+  html { scroll-padding-top: 64px; }
+  .hero-grid > *, .project, .projects-2, .skill-block { min-width: 0; }
+  .display { text-wrap: balance; }
+  .ship-foot a { color: #724314; display: block; width: fit-content; text-decoration: underline; text-underline-offset: 3px; margin-top: 6px; }
+  .comparison {
+    background: #f1efe5; border: 1px solid var(--line); border-radius: 12px;
+    padding: clamp(14px, 3vw, 30px); margin-top: 24px; font-size: 15px;
   }
-  [data-reveal].in {
-    opacity: 1;
-    transform: none;
+  .comparison h4 { margin: 8px 0; font: 500 clamp(22px, 3vw, 30px)/1.2 var(--serif); }
+  .comparison p { margin: 0; max-width: 68ch; }
+  .comparison fieldset { padding: 0; margin: 20px 0 14px; border: 0; min-width: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .comparison legend { font-weight: 600; font-size: 13px; margin-bottom: 6px; padding: 0; }
+  .comparison label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 42px; border: 1px solid var(--line); background: var(--paper); border-radius: 24px; cursor: pointer; font-size: 14px; }
+  .comparison input { accent-color: #285737; margin: 0; }
+  .comparison label:has(:checked) { border-color: #285737; background: #e0ecdd; color: #20452b; }
+  .comparison label:focus-within { outline: 2px solid #914e0c; outline-offset: 2px; }
+  .comparison table { border-spacing: 0; width: 100%; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .comparison :is(th, td) { padding: 10px; border-bottom: 1px solid var(--line); }
+  .comparison th { font-weight: 500; }
+  .comparison th:first-child { text-align: left; }
+  .comparison thead { color: var(--ink-3); }
+  .comparison .selected { background: #244831; color: white; }
+  .comparison .decision { margin-top: 16px; font-weight: 500; }
+  @media (max-width: 720px) {
+    .topbar-row { gap: 6px; }
+    .nav a[href="#projects"] { display: block; }
+    .wrap { padding-inline: 16px; }
+    .hero { padding: 34px 0 40px; }
+    .hero-meta { gap: 5px 14px; margin-bottom: 18px; }
+    .hero-grid { gap: 26px; }
+    .hero-rail { margin-top: 32px; }
+    .lede { font-size: 16px; }
+    .btn { padding: 11px 14px; }
+    .project-head { flex-wrap: wrap; gap: 8px; }
+    .ship-row { gap: 8px; padding-inline: 6px; }
+    .project { padding: 16px; }
+    .mock-strip { margin-inline: -16px; padding-inline: 16px; }
+    .mock-strip summary span { display: block; margin: 4px 0 0 18px; }
+    .comparison :is(th,td) { padding: 9px 3px; }
+    .comparison table, .comparison label { font-size: 12px; }
+    .comparison label { padding: 6px 8px; gap: 4px; }
+    .qmk-topnav .links, .qmk-side { display: none; }
+    .qmk-app, .qmk-hero { grid-template-columns: 1fr; }
+    .qmk-main-h, .qmk-hero-cta, .qmk-hero-pills, .qmk-app-h, .ctrl { flex-wrap: wrap; }
+    .qmk-quotes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 385px) {
+    .nav { gap: 0; }
+    .nav a, .nav .cta { font-size: 12px; padding-inline: 7px; }
+    .ship-row { grid-template-columns: 32px 1fr; }
+    .ship-ic { width: 32px; height: 32px; }
+    .ship-st { grid-column: 2; }
+    .hero-actions .btn { padding-inline: 10px; font-size: 13px; }
+    .comparison { padding: 10px; }
+    .comparison label { padding-inline: 5px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-reveal] { opacity: 1; transform: none; transition: none; }
     html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
   }
 </style>
+<noscript><style>
+  .skills-hint, .proof, .comparison, .ship-foot a { display: none; }
+  .chip[aria-pressed] { background: var(--paper); color: var(--ink); cursor: default; }
+</style></noscript>
 </head>
 <body>
 
@@ -1766,17 +1803,17 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <div class="hero-meta" data-reveal>
+          <div class="hero-meta">
             <span class="pip"><span class="d" aria-hidden="true"></span> Product Support Specialist at Thinkific</span>
             <span>Toronto, Canada</span>
           </div>
-          <h1 class="display" data-reveal style="--d:80ms">
-            Technical support specialist <em>who ships product.</em>
+          <h1 class="display">
+            I support software. <em>I build it, too.</em>
           </h1>
-          <p class="lede" data-reveal style="--d:160ms">
-            4+ years in customer-facing SaaS support: API troubleshooting, bug reproduction and escalations. I also taught myself to build with ChatGPT and Codex, then shipped a live B2B SaaS and two iOS apps. I bring that builder's view to every ticket.
+          <p class="lede">
+            At Thinkific, I help course creators figure out why an integration failed or a payment didn’t go through. Outside work, I built a tool for a problem I saw in my dad’s aluminum business.
           </p>
-          <div class="hero-actions" data-reveal style="--d:240ms">
+          <div class="hero-actions">
             <a class="btn primary" href="mailto:ammar.bharmal30@gmail.com">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/><path d="M3 4.5l5 4 5-4"/></svg>
               Email me
@@ -1790,7 +1827,7 @@
           </div>
         </div>
 
-        <aside class="ship-card" data-reveal style="--d:200ms" aria-label="Shipped products">
+        <aside class="ship-card" aria-label="Shipped products">
           <div class="ship-h"><b>Shipped</b><span>3 live products</span></div>
           <a class="ship-row" href="https://quotestack.app" target="_blank" rel="noopener">
             <span class="ship-ic q" aria-hidden="true">q</span>
@@ -1807,26 +1844,26 @@
             <span class="ship-t"><b>Signal</b><span>Privacy-first habit app · iOS</span></span>
             <span class="ship-st">App Store ↗</span>
           </a>
-          <div class="ship-foot">Self-taught with ChatGPT and Codex. Built, debugged and released end to end.</div>
+          <div class="ship-foot">I taught myself to code with ChatGPT and Codex. <a href="#compare">Try a QuoteStack example →</a></div>
         </aside>
       </div>
 
       <div class="hero-rail">
-        <div class="stat" data-reveal style="--d:320ms">
+        <div class="stat">
           <span class="n">4<span class="u">+ yrs</span></span>
           <span class="l">Customer-facing tech support</span>
         </div>
-        <div class="stat" data-reveal style="--d:380ms">
+        <div class="stat">
           <span class="n">3</span>
           <span class="l">Products shipped · 1 SaaS, 2 iOS apps</span>
         </div>
-        <div class="stat" data-reveal style="--d:440ms">
+        <div class="stat">
           <span class="n">95<span class="u">%</span></span>
           <span class="l">SLA compliance on 200+ monthly workflows · ResQ</span>
         </div>
-        <div class="stat" data-reveal style="--d:500ms">
+        <div class="stat">
           <span class="n">25<span class="u">%</span></span>
-          <span class="l">Faster average resolution time · ResQ</span>
+          <span class="l">Less time to resolve cases on average · ResQ</span>
         </div>
       </div>
     </div>
@@ -1835,36 +1872,27 @@
   <!-- WHY ME -->
   <section id="about">
     <div class="wrap">
-      <div class="h-eyebrow" data-reveal>01 — How I work</div>
-      <h2 class="section-title" data-reveal style="--d:60ms">
-        Support that understands <em>how the product is actually built.</em>
+      <div class="h-eyebrow">01 — How I work</div>
+      <h2 class="section-title">
+        The upload failed. <em>Here’s what I did.</em>
       </h2>
 
       <div class="value-grid">
-        <div class="value" data-reveal>
+        <div class="value">
           <div class="vn">01</div>
-          <h3>Owns the case, start to finish</h3>
-          <p>Intake through resolution across email, live chat and Zoom. I reproduce the issue, document the evidence, escalate to Product and Engineering when it's needed, and keep the customer updated throughout.</p>
+          <h3>Find the missing piece</h3>
+          <p>At ResQ, a bulk upload I ran for a customer failed. I checked the error log against our CSV template and spotted a required column I’d missed.</p>
         </div>
-        <div class="value" data-reveal style="--d:80ms">
+        <div class="value">
           <div class="vn">02</div>
-          <h3>Speaks engineering</h3>
-          <p>I've built REST APIs, wired up auth and Stripe billing, and debugged production errors in Sentry. API, integration, custom domain and payment issues get diagnosed, with a bug report an engineer can act on.</p>
+          <h3>Get the customer moving</h3>
+          <p>I explained what I’d missed and kept the customer posted while I corrected the file. I ran the upload again and confirmed it went through.</p>
         </div>
-        <div class="value" data-reveal style="--d:160ms">
+        <div class="value">
           <div class="vn">03</div>
-          <h3>Automates the repeat work</h3>
-          <p>At ResQ I built AI-assisted templates and lightweight automations for repetitive requests, CSV data preparation and issue summaries, and validated every output for accuracy before it was used.</p>
+          <h3>Make the next upload easier</h3>
+          <p>I made a short checklist for required fields, data types and formatting. Then I shared it with the team so anyone could catch the same issue before hitting upload.</p>
         </div>
-      </div>
-
-      <div class="prose">
-        <p data-reveal>
-          I've used ChatGPT since the day it launched, and it's how I taught myself software development. QuoteStack started with my family's wholesale business: quotes lived in inboxes and got compared by memory. So I built the procurement platform I thought they needed and deployed it as a live product.
-        </p>
-        <p data-reveal style="--d:80ms">
-          The two sides feed each other. Supporting customers every day shows me where software breaks and what people actually need from it. Building my own products shows me what's happening underneath when it does.
-        </p>
       </div>
     </div>
   </section>
@@ -1872,14 +1900,14 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
-      <div class="h-eyebrow" data-reveal>02 — Skills</div>
-      <h2 class="section-title" data-reveal style="--d:60ms">
-        The kit I actually use, <em>with the receipts.</em>
+      <div class="h-eyebrow">02 — Skills</div>
+      <h2 class="section-title">
+        Tools I use <em>on the job and at home.</em>
       </h2>
-      <p class="skills-hint" data-reveal style="--d:100ms">Select any skill to see where I've used it.</p>
+      <p class="skills-hint">Select any skill to see where I've used it.</p>
 
       <div class="skills-grid">
-        <div class="skill-block" data-reveal>
+        <div class="skill-block">
           <h4>Support engineering</h4>
           <div class="chips">
             <button type="button" class="chip" aria-pressed="true" data-proof="Platform errors, integrations, custom domains and payments at Thinkific. 30+ technical cases a day at Concentrix.">SaaS troubleshooting</button>
@@ -1896,7 +1924,7 @@
             </div>
           </div>
         </div>
-        <div class="skill-block" data-reveal style="--d:80ms">
+        <div class="skill-block">
           <h4>AI &amp; development</h4>
           <div class="chips">
             <button type="button" class="chip" aria-pressed="true" data-proof="A daily tool since launch. It's how I taught myself software development.">ChatGPT</button>
@@ -1915,7 +1943,7 @@
             </div>
           </div>
         </div>
-        <div class="skill-block" data-reveal style="--d:160ms">
+        <div class="skill-block">
           <h4>Platforms &amp; tools</h4>
           <div class="chips">
             <button type="button" class="chip" aria-pressed="true" data-proof="QuoteStack's API layer, deployed on Railway.">FastAPI</button>
@@ -1947,14 +1975,14 @@
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="wrap">
-      <div class="h-eyebrow" data-reveal>03 — Experience</div>
-      <h2 class="section-title" data-reveal style="--d:60ms">
-        Four years on the front line of <em>SaaS and technical support.</em>
+      <div class="h-eyebrow">03 — Experience</div>
+      <h2 class="section-title">
+        From technical support <em>to SaaS startups.</em>
       </h2>
 
       <div class="exp">
 
-        <article class="role" data-reveal>
+        <article class="role">
           <div class="when">
             Aug 2026 — Present<br>
             <span class="badge">Current</span>
@@ -1963,34 +1991,34 @@
             <h3>Product Support Specialist <span class="at">at Thinkific</span></h3>
             <div class="where">SaaS · online course &amp; community platform</div>
             <ul class="bullets">
-              <li>Own SaaS technical support cases from <b>intake through resolution</b> via email, live chat and Zoom.</li>
-              <li>Troubleshoot platform errors, <b>API-related issues</b>, integrations, custom domains and payments; guide customers through technical configurations and resolution steps.</li>
-              <li>Investigate reported bugs, reproduce issues where possible, document evidence and escalate complex cases to <b>Product and Engineering</b> while keeping customers updated.</li>
+              <li>Help creators over email and live chat. When an issue is hard to explain in writing, I walk through it with them on Zoom.</li>
+              <li>Investigate <b>API and integration issues</b>, custom domain errors and failed payments.</li>
+              <li>Reproduce bugs when possible and share the steps and evidence with <b>Product and Engineering</b>. I keep the customer updated through resolution.</li>
             </ul>
           </div>
         </article>
 
-        <article class="role" data-reveal>
+        <article class="role">
           <div class="when">Mar 2023 — Dec 2025</div>
           <div>
             <h3>Support Specialist <span class="at">at ResQ</span></h3>
             <div class="where">Toronto, Canada · B2B SaaS startup</div>
             <ul class="bullets">
               <li>Managed <b>200+ monthly service workflows</b> in a fast-growing startup, maintaining <b>95% SLA compliance</b> and improving average resolution time by <b>25%</b>.</li>
-              <li>Handled technical escalations, complex disputes and urgent platform incidents; coordinated with Support, Customer Success and Product to drive resolution and keep customers informed.</li>
-              <li>Executed bulk data uploads and account-level changes; used internal tools and error logs to investigate data issues and reviewed invoices to prevent downstream billing errors.</li>
-              <li>Built <b>AI-assisted templates and lightweight automations</b> for repetitive requests, CSV data preparation and issue summaries; validated outputs for accuracy before use.</li>
+              <li>Worked with restaurants and service vendors to resolve billing disputes and technical escalations. During outages I helped cover calls and flagged urgent cases.</li>
+              <li>Reviewed service invoices before billing and investigated failed uploads using error logs.</li>
+              <li>Used AI to clean CSVs and draft case summaries, then checked the results before sharing them.</li>
             </ul>
           </div>
         </article>
 
-        <article class="role" data-reveal>
+        <article class="role">
           <div class="when">Nov 2020 — Jun 2022</div>
           <div>
             <h3>Technical Support Specialist <span class="at">at Concentrix</span></h3>
             <div class="where">Peterborough, Canada · Enterprise tech support</div>
             <ul class="bullets">
-              <li>Supported <b>50+ customers daily</b> across hardware, software, networking and account issues; resolved <b>30+ technical cases per day</b> through structured troubleshooting.</li>
+              <li>Supported <b>50+ customers daily</b> with hardware, software, networking and account issues. Resolved <b>30+ technical cases per day</b>.</li>
               <li>Documented technical findings, escalated unresolved incidents and guided customers through solutions.</li>
             </ul>
           </div>
@@ -2003,15 +2031,15 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <div class="h-eyebrow" data-reveal>04 — Selected projects</div>
-      <h2 class="section-title" data-reveal style="--d:60ms">
-        Things I've built and shipped. <em>Three of them are live right now.</em>
+      <div class="h-eyebrow">04 — Selected projects</div>
+      <h2 class="section-title">
+        What I’ve built <em>outside work.</em>
       </h2>
 
       <div class="projects">
 
         <!-- QUOTESTACK -->
-        <article class="project" data-reveal>
+        <article id="quotestack" class="project">
           <div class="project-head">
             <div>
               <div class="project-id">PROJECT · 001</div>
@@ -2021,7 +2049,7 @@
             <span class="project-status live">Live</span>
           </div>
           <p class="desc">
-            A procurement platform for collecting, comparing and approving supplier quotes, inspired by my family's wholesale business. I built it end to end: REST APIs, AI-assisted document extraction, Supabase Auth and Stripe billing, deployed on Railway and Vercel, with production errors debugged through Sentry.
+            I watched my dad compare quotes from different suppliers in his wholesale business. I built QuoteStack so buyers can see offers side by side and send a recommendation for approval.
           </p>
           <div class="stack" aria-label="Tech stack">
             <span>Python</span><span>FastAPI</span><span>Next.js</span><span>Supabase Auth</span><span>Stripe</span><span>AI document extraction</span><span>Railway</span><span>Vercel</span><span>Sentry</span>
@@ -2030,15 +2058,33 @@
             <a class="btn primary" href="https://quotestack.app" target="_blank" rel="noopener">Visit quotestack.app ↗</a>
           </div>
 
-          <div class="mock-strip" aria-label="QuoteStack live product screens">
-            <div class="mock-strip-head">
-              <div class="ml"><b>Live product</b> · 3 screens</div>
-              <div class="mr">quotestack.app</div>
-            </div>
-            <div class="mock-row">
+          <div id="compare" class="comparison">
+            <div class="project-id">Interactive example · sample quotes</div>
+            <h4>Which supplier would you pick?</h4>
+            <p>Set a deadline for a steel order. Which quote costs the least and still arrives on time?</p>
+            <fieldset>
+              <legend>Delivery deadline</legend>
+              <label><input type="radio" name="deadline" value="9">9 days</label>
+              <label><input type="radio" name="deadline" value="12" checked>12 days</label>
+              <label><input type="radio" name="deadline" value="21">21 days</label>
+            </fieldset>
+            <table>
+              <thead><tr><th scope="col">Supplier</th><th scope="col">Delivery</th><th scope="col">Quote</th></tr></thead>
+              <tbody>
+                <tr data-days="9" data-price="20800"><th scope="row">SteelCraft Co.</th><td>9 days</td><td>$20,800</td></tr>
+                <tr data-days="12" data-price="18200"><th scope="row">Nimbus Metals</th><td>12 days</td><td>$18,200</td></tr>
+                <tr data-days="21" data-price="17560"><th scope="row">Forge &amp; Hammer</th><td>21 days</td><td>$17,560</td></tr>
+              </tbody>
+            </table>
+            <p class="decision" role="status"></p>
+          </div>
+
+          <details class="mock-strip">
+            <summary>View QuoteStack screens <span>3 mockups · sample data</span></summary>
+            <div class="mock-row" tabindex="0" role="region" aria-label="QuoteStack screen previews, scroll horizontally">
 
               <div class="mock-cell">
-                <div class="browser-frame">
+                <div class="browser-frame" aria-hidden="true">
                   <div class="browser-bar">
                     <span class="browser-dots"><span></span><span></span><span></span></span>
                     <div class="browser-url"><span class="lock">●</span>quotestack.app</div>
@@ -2067,16 +2113,16 @@
                         <div class="qmk-best-row"><span>Forge &amp; Hammer</span><span class="pr">$17,560</span><span class="ld">21d</span></div>
                         <div class="qmk-best-row"><span>SteelCraft Co.</span><span class="pr">$20,800</span><span class="ld">9d</span></div>
                         <div class="qmk-best-row"><span>Heliotrope Forge</span><span class="pr">$19,720</span><span class="ld">14d</span></div>
-                        <div class="qmk-best-note"><b>Why Nimbus:</b> balances $18,200 with a 12-day lead time and standard payment terms. 3% above lowest bid, 9 days faster.</div>
+                        <div class="qmk-best-note"><b>Why Nimbus:</b> balances $18,200 with a 12-day lead time and standard payment terms. $640 above the lowest bid, 9 days faster.</div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>01 · Marketing page</b>Headline plus a live "best value" card — the hero shows the decision, not just the pitch.</div>
+                <div class="mock-caption"><b>01 · Marketing page</b>The example compares the lowest price with an earlier delivery date.</div>
               </div>
 
               <div class="mock-cell">
-                <div class="browser-frame">
+                <div class="browser-frame" aria-hidden="true">
                   <div class="browser-bar">
                     <span class="browser-dots"><span></span><span></span><span></span></span>
                     <div class="browser-url"><span class="lock">●</span>quotestack.app/deals</div>
@@ -2133,11 +2179,11 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>02 · Deals dashboard</b>The action queue. One inbox for every quote, four numbers that matter, no spreadsheet.</div>
+                <div class="mock-caption"><b>02 · Deals dashboard</b>Buyers can see which deals need approval and which are still collecting quotes.</div>
               </div>
 
               <div class="mock-cell">
-                <div class="browser-frame">
+                <div class="browser-frame" aria-hidden="true">
                   <div class="browser-bar">
                     <span class="browser-dots"><span></span><span></span><span></span></span>
                     <div class="browser-url"><span class="lock">●</span>quotestack.app/deals/47/approve</div>
@@ -2155,7 +2201,7 @@
                       </div>
                     </div>
                     <div class="qmk-app-body">
-                      <div class="ctx">Selected because it balances <b>$18,200</b> with a <b>12-day</b> lead time and standard payment terms. 3% above lowest bid, 9 days faster than the cheapest.</div>
+                      <div class="ctx">Selected because it balances <b>$18,200</b> with a <b>12-day</b> lead time and standard payment terms. $640 above the lowest bid, 9 days faster than the cheapest.</div>
                       <div class="qmk-quotes">
                         <div class="qmk-quote win">
                           <div class="qmk-quote-h"><span class="sn">Nimbus Metals</span><span class="tag">Best value</span></div>
@@ -2186,26 +2232,26 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>03 · The decision moment</b>Three quotes side-by-side, one rationale, one approval. The whole job in one screen.</div>
+                <div class="mock-caption"><b>03 · The decision moment</b>The approver can see why the buyer chose a higher bid.</div>
               </div>
 
             </div>
-          </div>
+          </details>
 
           <div class="project-meta">
             <div class="meta-block">
-              <div class="ml">What it does</div>
-              <div class="mv">Centralizes quote intake, runs structured side-by-side comparison logic, and routes approvals through a lightweight audit trail.</div>
+              <div class="ml">Under the hood</div>
+              <div class="mv">I built the API in Python with FastAPI and the web app in Next.js. I use Sentry to investigate production errors.</div>
             </div>
             <div class="meta-block">
-              <div class="ml">Why it exists</div>
-              <div class="mv">Quote collection lives in inboxes. Comparison happens in heads. I watched that play out in my family's wholesale business and built the workflow it was missing.</div>
+              <div class="ml">One edge case</div>
+              <div class="mv">If a document contains multiple suppliers’ offers, QuoteStack holds it for review so prices don’t end up under the wrong supplier.</div>
             </div>
           </div>
         </article>
 
         <!-- RALLIO -->
-        <article class="project" data-reveal>
+        <article id="rallio" class="project">
           <div class="project-head">
             <div>
               <div class="project-id">PROJECT · 002</div>
@@ -2215,7 +2261,7 @@
             <span class="project-status live">Live on iOS</span>
           </div>
           <p class="desc">
-            A neighborhood-first local discovery app where the regulars who actually move customers to small businesses get visible credit through community-built profiles, badges and an attribution receipt. Firebase-backed, and I took it through sign-in, testing, debugging and App Store release.
+            I built Rallio to give regulars credit for the local spots they recommend. Neighbours can share favourites, and business owners can claim a profile their customers started.
           </p>
           <div class="stack" aria-label="Tech stack">
             <span>iOS</span><span>Firebase</span><span>Sign-in</span><span>App Store release</span>
@@ -2227,15 +2273,12 @@
             </a>
           </div>
 
-          <div class="mock-strip" aria-label="Rallio live product screens">
-            <div class="mock-strip-head">
-              <div class="ml"><b>Live product</b> · 3 screens</div>
-              <div class="mr">rallio · iOS</div>
-            </div>
-            <div class="mock-row">
+          <details class="mock-strip">
+            <summary>View Rallio screens <span>3 mockups · sample data</span></summary>
+            <div class="mock-row" tabindex="0" role="region" aria-label="Rallio screen previews, scroll horizontally">
 
               <div class="mock-cell">
-                <div class="phone-frame">
+                <div class="phone-frame" aria-hidden="true">
                   <div class="phone-screen">
                     <div class="phone-bar">
                       <span>9:41</span>
@@ -2273,11 +2316,11 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>01 · Profile + receipt</b>Recommendations as legible work. The receipt earns the badge — supporters get visible credit.</div>
+                <div class="mock-caption"><b>01 · Profile + receipt</b>A monthly receipt shows which recommendations led to visits.</div>
               </div>
 
               <div class="mock-cell">
-                <div class="phone-frame">
+                <div class="phone-frame" aria-hidden="true">
                   <div class="phone-screen">
                     <div class="phone-bar">
                       <span>9:41</span>
@@ -2317,11 +2360,11 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>02 · Community-added card</b>Profiles built by regulars before owners ever sign up. Distribution before acquisition.</div>
+                <div class="mock-caption"><b>02 · Community-added card</b>Regulars can add a favourite spot before its owner signs up.</div>
               </div>
 
               <div class="mock-cell">
-                <div class="phone-frame">
+                <div class="phone-frame" aria-hidden="true">
                   <div class="phone-screen">
                     <div class="phone-bar">
                       <span>9:41</span>
@@ -2348,26 +2391,16 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>03 · The claim moment</b>Owners arrive to find their profile already populated. The pitch is proof, not promise.</div>
+                <div class="mock-caption"><b>03 · The claim moment</b>The owner can review community posts before claiming the page.</div>
               </div>
 
             </div>
-          </div>
+          </details>
 
-          <div class="project-meta">
-            <div class="meta-block">
-              <div class="ml">The premise</div>
-              <div class="mv">Treat word-of-mouth as infrastructure: every recommendation generates a receipt, and the regulars carrying a neighborhood get a public ledger.</div>
-            </div>
-            <div class="meta-block">
-              <div class="ml">Status</div>
-              <div class="mv">Live on the App Store for iOS. Built, tested, debugged and released as a personal product.</div>
-            </div>
-          </div>
         </article>
 
         <!-- SIGNAL -->
-        <article class="project" data-reveal>
+        <article id="signal" class="project">
           <div class="project-head">
             <div>
               <div class="project-id">PROJECT · 003</div>
@@ -2377,7 +2410,7 @@
             <span class="project-status live">Live on iOS</span>
           </div>
           <p class="desc">
-            A private, dark-mode tool for the ten-minute window between an urge and acting on it. Instead of blocking or shaming, Signal interrupts the loop — name the cue, choose an action, move, reflect — and quietly builds a personal pattern map over time. No accounts, no analytics, nothing leaves the device. Live on the App Store for iOS.
+            Signal gives you ten minutes to pause when an urge hits. You can log what triggered it and look back at what helped. I kept the history on the device and added a biometric lock.
           </p>
           <div class="stack" aria-label="Tech stack">
             <span>iOS</span><span>Timed interventions</span><span>Local data only</span><span>Biometric app lock</span>
@@ -2393,15 +2426,12 @@
             </a>
           </div>
 
-          <div class="mock-strip" aria-label="Signal live product screens">
-            <div class="mock-strip-head">
-              <div class="ml"><b>Live product</b> · 3 screens</div>
-              <div class="mr">signal · iOS</div>
-            </div>
-            <div class="mock-row">
+          <details class="mock-strip">
+            <summary>View Signal screens <span>3 mockups · sample data</span></summary>
+            <div class="mock-row" tabindex="0" role="region" aria-label="Signal screen previews, scroll horizontally">
 
               <div class="mock-cell">
-                <div class="phone-frame">
+                <div class="phone-frame" aria-hidden="true">
                   <div class="phone-screen sig">
                     <div class="phone-bar">
                       <span>9:41</span>
@@ -2449,11 +2479,11 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>01 · The 10-minute reset</b>The panic button. A timed interruption with four steps and haptics — name, choose, move, reflect — not a blocker.</div>
+                <div class="mock-caption"><b>01 · The 10-minute reset</b>A timer walks you through a short reset, one step at a time.</div>
               </div>
 
               <div class="mock-cell">
-                <div class="phone-frame">
+                <div class="phone-frame" aria-hidden="true">
                   <div class="phone-screen sig">
                     <div class="phone-bar">
                       <span>9:41</span>
@@ -2496,11 +2526,11 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>02 · Check-in</b>Classify mood, trigger, and escalation in three taps. The data feeds the map — and the reset is one tap away.</div>
+                <div class="mock-caption"><b>02 · Check-in</b>Record your mood and what prompted the urge.</div>
               </div>
 
               <div class="mock-cell">
-                <div class="phone-frame">
+                <div class="phone-frame" aria-hidden="true">
                   <div class="phone-screen sig">
                     <div class="phone-bar">
                       <span>9:41</span>
@@ -2540,28 +2570,18 @@
                     </div>
                   </div>
                 </div>
-                <div class="mock-caption"><b>03 · Pattern map</b>Resets compound into signal: top triggers, danger windows, and the redirects that actually work for you.</div>
+                <div class="mock-caption"><b>03 · Pattern map</b>See which triggers come up often and what helped in the past.</div>
               </div>
 
             </div>
-          </div>
+          </details>
 
-          <div class="project-meta">
-            <div class="meta-block">
-              <div class="ml">The premise</div>
-              <div class="mv">Blockers, surveillance, and streak-shame all miss the moment that matters — the gap between urge and action. Signal works that gap with a timed interruption, then turns each reset into a pattern you can see.</div>
-            </div>
-            <div class="meta-block">
-              <div class="ml">Built private-first</div>
-              <div class="mv">No accounts, no analytics, no screenshots — every check-in and session stays on-device. Core panic tools are free, permanently: the principle is to never monetize panic.</div>
-            </div>
-          </div>
         </article>
 
         <div class="projects-2">
 
         <!-- CONTENTOS -->
-        <article class="project" data-reveal>
+        <article class="project">
           <div class="project-head">
             <div>
               <div class="project-id">PROJECT · 004</div>
@@ -2571,7 +2591,7 @@
             <span class="project-status wip">Personal tool</span>
           </div>
           <p class="desc">
-            A personal-brand post generator built on reusable prompts and AI workflows. It's also where I test prompt and automation ideas on myself before they go anywhere near a team.
+            I built ContentOS to draft posts for my personal brand. It’s where I test reusable prompts on my own writing.
           </p>
           <div class="stack" aria-label="Tech stack">
             <span>Reusable prompts</span><span>AI workflows</span>
@@ -2579,7 +2599,7 @@
         </article>
 
         <!-- SCOUTBOT-301 -->
-        <article class="project" data-reveal style="--d:80ms">
+        <article class="project">
           <div class="project-head">
             <div>
               <div class="project-id">PROJECT · 005</div>
@@ -2589,7 +2609,7 @@
             <span class="project-status wip">Personal project</span>
           </div>
           <p class="desc">
-A market-signal and decision-support system built on structured workflows, sentiment inputs and rule-based filtering, with configurable workflows, failover handling and operational safeguards.
+            I built ScoutBot to filter market signals using rules and sentiment data. I also worked on what happens when an input fails.
           </p>
         </article>
 
@@ -2602,8 +2622,8 @@ A market-signal and decision-support system built on structured workflows, senti
   <!-- EDUCATION -->
   <section id="education">
     <div class="wrap wrap-narrow">
-      <div class="h-eyebrow" data-reveal>05 — Education</div>
-      <div class="edu" data-reveal style="--d:60ms">
+      <div class="h-eyebrow">05 — Education</div>
+      <div class="edu">
         <div class="when">2021</div>
         <div>
           <h4>Fleming College</h4>
@@ -2617,15 +2637,15 @@ A market-signal and decision-support system built on structured workflows, senti
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap wrap-narrow">
-      <div class="h-eyebrow" data-reveal>06 — Contact</div>
-      <h2 class="section-title" data-reveal style="--d:60ms">
-        Want to talk support, AI workflows or building? <em>Say hello.</em>
+      <div class="h-eyebrow">06 — Contact</div>
+      <h2 class="section-title">
+        What are you <em>working on?</em>
       </h2>
-      <div class="prose" data-reveal style="--d:90ms">
-        <p>Always happy to compare notes or hear feedback on anything I've built. Email is the fastest way to reach me.</p>
+      <div class="prose">
+        <p>If your team keeps seeing the same support issue, I’d love to hear about it. Email is the easiest way to reach me.</p>
       </div>
 
-      <div class="contact-card" data-reveal style="--d:120ms">
+      <div class="contact-card">
         <div class="contact-grid">
           <a class="contact-row" href="mailto:ammar.bharmal30@gmail.com">
             <span class="lk-label">Email</span>
@@ -2669,16 +2689,23 @@ A market-signal and decision-support system built on structured workflows, senti
     topbar.classList.toggle('scrolled', window.scrollY > 8);
   }, { passive: true });
 
-  // reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    }
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  // Compare sample offers by price, subject to a delivery deadline.
+  const compare = document.querySelector('#compare');
+  const offers = [...compare.querySelectorAll('tbody tr')];
+  function showOffer() {
+    const days = Number(compare.querySelector('input:checked').value);
+    const eligible = offers.filter(row => Number(row.dataset.days) <= days);
+    const best = eligible.sort((a,b) => a.dataset.price - b.dataset.price)[0];
+    for (const row of offers) row.classList.toggle('selected', row === best);
+    const reason = {
+      9: 'It’s the only supplier that can deliver in 9 days.',
+      12: 'You pay $640 more than the lowest bid to get the order 9 days sooner.',
+      21: 'With a three-week deadline, you can take the lowest bid and save $640 over Nimbus.'
+    };
+    compare.querySelector('.decision').textContent = best.cells[0].textContent + ' · ' + best.cells[2].textContent + '. ' + reason[days];
+  }
+  compare.addEventListener('change', showOffer);
+  showOffer();
 
   // skills: select a chip to show where it's been used
   document.querySelectorAll('.skill-block').forEach(block => {
